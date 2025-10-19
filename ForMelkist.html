@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Website! :D</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      text-align: center;
+      background-color: #ffe4ec;
+      margin: 0;
+      padding: 40px;
+      color: #333;
+      overflow-x: hidden;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #ff6fa5;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #ff4b93;
+    }
+    section {
+      display: none;
+      transition: opacity 0.5s ease;
+    }
+    section.active {
+      display: block;
+    }
+    img {
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 💌 1. Halaman Pertama -->
+  <section id="home" class="active">
+    <h1>WELCOME TO MY FIRST WEBSITE 💖</h1>
+    <p>
+      Hi, ini Kecap aka Gia/Glo 😚 Ini hadiah kecil aku buat untuk kamu!  
+      Klik tombol di bawah buat lanjut yaa~ 🎁
+    </p>
+    <button onclick="goTo('quiz')">Click Me!</button>
+  </section>
+
+  <!-- 🧠 2. Halaman Kuis -->
+  <section id="quiz">
+    <h1>Mini Quiz 💬</h1>
+    <p>Jawab 3 pertanyaan kecil ini yaa 😁</p>
+    <div id="quiz-box"></div>
+  </section>
+
+  <!-- 🎁 3. Halaman Hadiah -->
+  <section id="reward">
+    <h1>🎉 You Did It!</h1>
+    <p>Ini hadiah kecil dari aku 💌</p>
+   <img src="For Mel.png" alt="Image digital card" width="500" />
+    <br><br>
+    <a id="roblox-link" href=https://www.roblox.com/share?code=d517ebae37a43d4485c7c0f018a73ff0&type=AvatarItemDetails target="_blank" style="
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: #ff8fc7;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+    ">Cek Baju Roblox-nya 💕</a>
+    <br><br>
+    <button onclick="goTo('catch')">Next Game 🎮</button>
+  </section>
+
+  <!-- 🐱 4. Halaman Catch the Cat -->
+  <section id="catch">
+    <h1>🐱 Catch the Cat!</h1>
+    <p>Klik kucingnya sebelum kabur! 🐾</p>
+    <img id="cat" src="imagine cute.jpeg" alt="cat" width="100" style="position:absolute;cursor:pointer;">
+    <p id="score">Skor: 0</p>
+  </section>
+
+  <script>
+    // 🌸 Navigasi antar halaman
+    function goTo(page) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(page).classList.add("active");
+    }
+
+    // 🧩 Quiz logic
+    const quizData = [
+      { q: "Bulan apa pertama kita ketemu?", a: "agustus" },
+      { q: "Bulan apa setelah Oktober?", a: "november" },
+      { q: "Ready or Ready? :3", a: "ready" }
+    ];
+    let qIndex = 0;
+    const quizBox = document.getElementById("quiz-box");
+
+    function loadQuestion() {
+      const q = quizData[qIndex];
+      quizBox.innerHTML = `
+        <h2>${q.q}</h2>
+        <input id="answer" placeholder="Jawaban kamu di sini" style="padding:6px;border-radius:8px;border:1px solid #ccc">
+        <br><br>
+        <button onclick="checkAnswer()">Submit</button>
+      `;
+    }
+
+    function checkAnswer() {
+      const ans = document.getElementById("answer").value.trim().toLowerCase();
+      if (ans === quizData[qIndex].a) {
+        alert("Yee LETSGOO");
+        qIndex++;
+        if (qIndex < quizData.length) {
+          loadQuestion();
+        } else {
+          goTo("reward");
+        }
+      } else {
+        alert("Hehe salah 😝 coba lagi~");
+      }
+    }
+
+    loadQuestion();
+
+    // 🐾 Catch the Cat game
+    const cat = document.getElementById('cat');
+    const scoreText = document.getElementById('score');
+    let score = 0;
+
+    function moveCat() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 180) + 100;
+      cat.style.left = `${x}px`;
+      cat.style.top = `${y}px`;
+    }
+
+    cat.addEventListener('click', () => {
+      score++;
+      scoreText.textContent = `Skor: ${score}`;
+      moveCat();
+    });
+
+    setInterval(moveCat, 1500);
+  </script>
+
+</body>
+</html>
